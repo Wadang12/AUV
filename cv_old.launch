@@ -1,0 +1,8 @@
+<launch>
+  <!-- 启动cv_show节点 -->
+  <node name="cv_show_node" pkg="my_cv" type="cv_show" output="screen" />
+
+  <!-- 启动cv_main节点 -->
+  <node name="cv_main_node" pkg="my_cv" type="cv_main" output="screen" />
+</launch>
+

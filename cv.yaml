@@ -1,0 +1,8 @@
+gray_thresh: 50
+bin_thresh: 220
+localbi_minArea_: 1500
+localbi_maxArea_: 500
+radius : 10
+rad_model: 1
+#imu:1 ec:2
+segment_start: false

@@ -1,0 +1,4 @@
+uint8 data_valid_flag
+float32 heading_degree
+float32 pitch_degree
+float32 roll_degree

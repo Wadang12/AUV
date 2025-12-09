@@ -1,0 +1,42 @@
+<launch>
+#相机发布
+  <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen" >
+    <param name="video_device" value="/dev/video2" />
+    <param name="image_width" value="800" />
+    <param name="image_height" value="600" />
+    <param name="pixel_format" value="mjpeg" />
+    <param name="camera_frame_id" value="usb_cam" />
+    <param name="io_method" value="mmap"/>
+    <param name="camera_name" value="my_camera"/>
+    <param name="camera_info_url" type="string" value="file:///home/wz/shijue_wzy/src/sensor/config/ost.yaml"/>
+  </node>
+#相机显示
+  #1
+  <node name="image_cut_view" pkg="image_view" type="image_view" respawn="false" output="screen">
+    <remap from="image" to="/processed_image_cut"/>
+    <param name="autosize" value="true" />
+  </node>
+  #2
+  <node name="image_gray_view" pkg="image_view" type="image_view" respawn="false" output="screen">
+    <remap from="image" to="/processed_image_gray"/>
+    <param name="autosize" value="true" />
+  </node>
+  #3
+  <node name="image_binary_view" pkg="image_view" type="image_view" respawn="false" output="screen">
+    <remap from="image" to="/processed_image_binary"/>
+    <param name="autosize" value="true" />
+  </node>
+  #4
+  <node name="image_localbi_view" pkg="image_view" type="image_view" respawn="false" output="screen">
+        <remap from="image" to="/processed_image_localbi"/>
+        <param name="autosize" value="true" />
+    </node>
+#相机矫正
+  <node name="image_proc" pkg="image_proc" type="image_proc" ns="usb_cam"/>
+#IMU数据
+  <node pkg="sensor"  type="sensor_IMU"  name="sensor_IMU"    />
+#CV程序
+  <node pkg="sensor"  type="camera_proc"  name="camera_proc"    />
+#参数
+  <rosparam file="$(find sensor)/config/cv.yaml" command="load"/>
+</launch>
